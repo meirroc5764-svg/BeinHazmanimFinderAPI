@@ -12,5 +12,7 @@ namespace BeinHaZmanimFinderAPI.Repository
         public Task<ActivityPlace> UpdateById(int id, ActivityPlace activityPlace);
 
         public Task<ActivityPlace> DeleteById(int id);
+
+        
     }
 }

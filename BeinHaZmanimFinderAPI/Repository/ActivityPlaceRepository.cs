@@ -119,5 +119,11 @@ namespace BeinHaZmanimFinderAPI.Repository
             _activityPlaces.Remove(deletePlace);
             return deletePlace;
         }
+
+        public async Task<IEnumerable<ActivityPlace>> GetAllByAB()
+        {
+            await Task.Delay(100);
+            return _activityPlaces.OrderByDescending(a => a.City);
+        }
     }
 }

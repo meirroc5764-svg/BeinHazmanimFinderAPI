@@ -12,5 +12,7 @@ namespace BeinHaZmanimFinderAPI.Repository
         public Task<Accommodation> UpdateById(int id, Accommodation accommodation);
 
         public Task<Accommodation> DeleteById(int id);
+
+        public Task<IEnumerable<Accommodation>> GetAllByAB();
     }
 }

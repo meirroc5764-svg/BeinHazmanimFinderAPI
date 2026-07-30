@@ -83,10 +83,7 @@ namespace BeinHaZmanimFinderAPI.Repository
         {
             await Task.Delay(100);
             var changeAccommodation = _accommodations.FirstOrDefault(a => a.Id == id);
-            if (changeAccommodation == null)
-            {
-                return changeAccommodation;
-            }
+      
             changeAccommodation.Name = accommodation.Name;
             changeAccommodation.AccommodationType = accommodation.AccommodationType;
             changeAccommodation.City = accommodation.City;
@@ -112,5 +109,13 @@ namespace BeinHaZmanimFinderAPI.Repository
             _accommodations.Remove(deletePlace);
             return deletePlace;
         }
+
+        public async Task<IEnumerable<Accommodation>> GetAllByAB()
+        {
+            await Task.Delay(100);
+            var godPlaces = _accommodations.OrderByDescending(d => d.AccommodationType);
+            return godPlaces.OrderByDescending(a => a.City);
+        }
+
     }
 }
