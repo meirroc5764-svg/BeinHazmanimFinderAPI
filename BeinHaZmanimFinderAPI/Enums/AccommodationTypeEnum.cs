@@ -1,6 +1,6 @@
 namespace BeinHaZmanimFinderAPI.Enums
 {
-    public enum AccommodationTypes
+    public enum AccommodationTypesClass
     {
         Hotel,
         VacationApartment,
