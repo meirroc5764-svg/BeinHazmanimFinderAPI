@@ -12,13 +12,13 @@ namespace BeinHaZmanimFinderAPI.Repository
 
                 Name="King David Suites",
 
-                AccommodationType= AccommodationTypesClass.Hotel,
+                AccommodationType= "Hotel",
 
                 City = "Jerusalem",
 
                 Area = "City Center",
 
-                KashrutAuthority = KashrutAuthorityTypes.EidaCharedit,
+                KashrutAuthority = "EidaCharedit",
 
                 PricePerNight =  950,
 
@@ -37,13 +37,13 @@ namespace BeinHaZmanimFinderAPI.Repository
 
                 Name="King David Suites",
 
-                AccommodationType= AccommodationTypesClass.Hotel,
+                AccommodationType= "Hotel",
 
                 City = "Jerusalem",
 
                 Area = "City Center",
 
-                KashrutAuthority = KashrutAuthorityTypes.EidaCharedit,
+                KashrutAuthority = "Eida Charedit",
 
                 PricePerNight =  950,
 

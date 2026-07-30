@@ -13,6 +13,7 @@ builder.Services.AddSingleton<IActivityPlace, ActivityPlaceRepository>();
 builder.Services.AddSingleton<IAccommodation, AccommodationRepository>();
 
 
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

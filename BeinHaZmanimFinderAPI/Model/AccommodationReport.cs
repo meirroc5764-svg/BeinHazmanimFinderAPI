@@ -14,8 +14,8 @@ namespace BeinHaZmanimFinderAPI.Model
         public string Name { get; set; } = "";
 
         [Required]
-        [JsonConverter(typeof(JsonStringEnumConverter<AccommodationTypesClass>))]
-        public AccommodationTypesClass AccommodationType { get; set; }
+        [AllowedValues("Hotel","Vacation Apartment","Guest House","Zimmer","Resort","Hostel")]
+        public string AccommodationType { get; set; }
 
         [Required]
         [StringLength(40)]
@@ -26,8 +26,8 @@ namespace BeinHaZmanimFinderAPI.Model
         public string Area { get; set; } = "";
 
         [Required]
-        [JsonConverter(typeof(JsonStringEnumConverter<KashrutAuthorityTypes>))]
-        public KashrutAuthorityTypes KashrutAuthority { get; set; }
+        [AllowedValues("Eida Charedit","Rav Rubin","Rav Landau","Badatz Mehadrin","Local Kehillah")]
+        public string KashrutAuthority { get; set; }
 
         [Required]
         [Range(0,10000)]

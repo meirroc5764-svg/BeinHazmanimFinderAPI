@@ -13,7 +13,7 @@ namespace BeinHaZmanimFinderAPI.Repository
 
                 Name = "Cafe Rimon",
 
-                Category = CategoryTypes.Restaurant,
+                Category = "Restaurant",
 
                 City = "Jerusalem",
 
@@ -41,7 +41,7 @@ namespace BeinHaZmanimFinderAPI.Repository
 
                 Name = "Meat Grill House",
 
-                Category = CategoryTypes.Restaurant,
+                Category = "Restaurant",
 
                 City = "Bnei Brak",
 

@@ -14,8 +14,8 @@ namespace BeinHaZmanimFinderAPI.Model
         public string Name { get; set; } = "";
 
         [Required]
-        [JsonConverter(typeof(JsonStringEnumConverter<CategoryTypes>))]
-        public CategoryTypes Category { get; set; }
+        [AllowedValues("Restaurant","Water Park","Nature Trail","Museum","HistoricalSite","Adventure Park","Boat Trip","Visitor Center","Children Activity")]
+        public string Category { get; set; }
 
         [Required]
         [StringLength(40)]
