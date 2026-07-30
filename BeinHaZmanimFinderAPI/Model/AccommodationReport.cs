@@ -14,7 +14,7 @@ namespace BeinHaZmanimFinderAPI.Model
         public string Name { get; set; } = "";
 
         [Required]
-        [JsonConverter(typeof(JsonStringEnumConverter))]
+        [JsonConverter(typeof(JsonStringEnumConverter<AccommodationTypesClass>))]
         public AccommodationTypesClass AccommodationType { get; set; }
 
         [Required]
@@ -26,7 +26,7 @@ namespace BeinHaZmanimFinderAPI.Model
         public string Area { get; set; } = "";
 
         [Required]
-        [JsonConverter(typeof(JsonStringEnumConverter))]
+        [JsonConverter(typeof(JsonStringEnumConverter<KashrutAuthorityTypes>))]
         public KashrutAuthorityTypes KashrutAuthority { get; set; }
 
         [Required]

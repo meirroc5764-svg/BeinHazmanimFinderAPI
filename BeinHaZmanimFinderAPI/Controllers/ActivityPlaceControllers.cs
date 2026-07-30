@@ -34,7 +34,12 @@ namespace BeinHaZmanimFinderAPI.Controllers
             return Ok(alldata);
         }
 
-        
+        [HttpPost("api/accommodations")]
+        public async Task<ActionResult<ActivityPlace>> CreateNewActivityPlace([FromBody] ActivityPlace activityPlace)
+        {
+            var MyData = await _activePlace.CreateNew(activityPlace);
+            return Ok(MyData);
+        }
     }
 }
 
