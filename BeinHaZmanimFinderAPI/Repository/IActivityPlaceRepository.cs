@@ -4,5 +4,7 @@ namespace BeinHaZmanimFinderAPI.Repository
     public interface IActivityPlace
     {
         public Task<IEnumerable<ActivityPlace>> GetAllData();
+
+        public Task<ActivityPlace> GetById(int id);
     }
 }

@@ -2,7 +2,7 @@ using BeinHaZmanimFinderAPI.Model;
 using BeinHaZmanimFinderAPI.Enums;
 namespace BeinHaZmanimFinderAPI.Repository
 {
-    public class AccommodationRepository
+    public class AccommodationRepository : IAccommodation
     {
         private List<Accommodation> _accommodations = new()
         {
@@ -58,5 +58,11 @@ namespace BeinHaZmanimFinderAPI.Repository
             },
 
         };
+
+        public async Task<IEnumerable<Accommodation>> GetAllData()
+        {
+            await Task.Delay(100);
+            return _accommodations;
+        }
     }
 }

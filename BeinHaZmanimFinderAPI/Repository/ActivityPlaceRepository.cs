@@ -70,5 +70,11 @@ namespace BeinHaZmanimFinderAPI.Repository
             await Task.Delay(100);
             return _activityPlaces;
         }
+
+        public async Task<ActivityPlace> GetById(int id)
+        {
+            await Task.Delay(100);
+            return _activityPlaces.FirstOrDefault(a => a.Id == id);
+        }
     }
 }
