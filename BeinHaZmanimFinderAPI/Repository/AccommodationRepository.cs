@@ -64,5 +64,53 @@ namespace BeinHaZmanimFinderAPI.Repository
             await Task.Delay(100);
             return _accommodations;
         }
+
+        public async Task<Accommodation> GetById(int id)
+        {
+            await Task.Delay(100);
+            return _accommodations.FirstOrDefault(a => a.Id == id);
+        }
+
+        public async Task<Accommodation> CreateNew(Accommodation accommodation)
+        {
+            await Task.Delay(100);
+            accommodation.Id = _accommodations.Last().Id + 1;
+            _accommodations.Add(accommodation);
+            return _accommodations.FirstOrDefault(a => a.Id == accommodation.Id);
+        }
+
+        public async Task<Accommodation> UpdateById(int id, Accommodation accommodation)
+        {
+            await Task.Delay(100);
+            var changeAccommodation = _accommodations.FirstOrDefault(a => a.Id == id);
+            if (changeAccommodation == null)
+            {
+                return changeAccommodation;
+            }
+            changeAccommodation.Name = accommodation.Name;
+            changeAccommodation.AccommodationType = accommodation.AccommodationType;
+            changeAccommodation.City = accommodation.City;
+            changeAccommodation.Area = accommodation.Area;
+            changeAccommodation.KashrutAuthority = accommodation.KashrutAuthority;
+            changeAccommodation.PricePerNight = accommodation.PricePerNight;
+            changeAccommodation.MaximumGuests = accommodation.MaximumGuests;
+            changeAccommodation.AvailableFrom = accommodation.AvailableFrom;
+            changeAccommodation.IsAccessible = accommodation.IsAccessible;
+            changeAccommodation.IsAccessible = accommodation.IsAccessible;
+
+            return changeAccommodation;
+        }
+        public async Task<Accommodation> DeleteById(int id)
+        {
+            await Task.Delay(100);
+            var deletePlace = _accommodations.FirstOrDefault(a => a.Id == id);
+            if (deletePlace == null)
+            {
+                return deletePlace;
+            }
+
+            _accommodations.Remove(deletePlace);
+            return deletePlace;
+        }
     }
 }

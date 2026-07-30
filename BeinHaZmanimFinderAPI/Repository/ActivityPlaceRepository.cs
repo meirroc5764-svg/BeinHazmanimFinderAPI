@@ -7,7 +7,7 @@ namespace BeinHaZmanimFinderAPI.Repository
         private List<ActivityPlace> _activityPlaces = new()
         {
             new ActivityPlace
-            { 
+            {
 
                 Id =  1,
 
@@ -83,6 +83,41 @@ namespace BeinHaZmanimFinderAPI.Repository
             activityPlace.Id = _activityPlaces.Last().Id + 1;
             _activityPlaces.Add(activityPlace);
             return _activityPlaces.FirstOrDefault(a => a.Id == activityPlace.Id);
+        }
+
+        public async Task<ActivityPlace> UpdateById(int id, ActivityPlace activityPlace)
+        {
+            await Task.Delay(100);
+            var changePlace = _activityPlaces.FirstOrDefault(a => a.Id == id);
+            if (changePlace == null)
+            {
+                return changePlace;
+            }
+            changePlace.Name = activityPlace.Name;
+            changePlace.Category = activityPlace.Category;
+            changePlace.City = activityPlace.City;
+            changePlace.Area = activityPlace.Area;
+            changePlace.TargetAudience = activityPlace.TargetAudience;
+            changePlace.PricePerPerson = activityPlace.PricePerPerson;
+            changePlace.MinimumAge = activityPlace.MinimumAge;
+            changePlace.AvailableDate = activityPlace.AvailableDate;
+            changePlace.IsAccessible = activityPlace.IsAccessible;
+            changePlace.RequiresKashrut = activityPlace.RequiresKashrut;
+            changePlace.KashrutAuthority = activityPlace.KashrutAuthority;
+
+            return changePlace;
+        }
+        public async Task<ActivityPlace> DeleteById(int id)
+        {
+            await Task.Delay(100);
+            var deletePlace = _activityPlaces.FirstOrDefault(a => a.Id == id);
+            if (deletePlace == null)
+            {
+                return deletePlace;
+            }
+
+            _activityPlaces.Remove(deletePlace);
+            return deletePlace;
         }
     }
 }
