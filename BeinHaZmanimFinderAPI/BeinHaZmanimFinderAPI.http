@@ -1,0 +1,6 @@
+@BeinHaZmanimFinderAPI_HostAddress = http://localhost:5252
+
+GET {{BeinHaZmanimFinderAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
