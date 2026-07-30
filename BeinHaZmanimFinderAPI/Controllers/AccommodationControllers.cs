@@ -44,13 +44,13 @@ namespace BeinHaZmanimFinderAPI.Controllers
         [HttpPut("api/accommodations/{id}")]
         public async Task<ActionResult<Accommodation>> UpdateActivityPlaceById(int id, [FromBody] Accommodation accommodation)
         {
-            var alldata = await _accommodation.UpdateById(id, accommodation);
-            if (alldata == null)
+            var Mydata = await _accommodation.GetById(id);
+            if (Mydata == null)
             {
                 return NotFound();
             }
-
-            return Ok(alldata);
+            var updateData =  await _accommodation.UpdateById(id, accommodation);
+            return Ok(updateData);
         }
 
         [HttpDelete("api/accommodations/{id}")]
@@ -63,6 +63,13 @@ namespace BeinHaZmanimFinderAPI.Controllers
             }
 
             return NoContent();
+        }
+
+        [HttpGet("api/accommodations/types")]
+        public async Task<ActionResult<IEnumerable<Accommodation>>> GetAllPlacesByABC()
+        {
+            var allPlaces = await _accommodation.GetAllByAB();
+            return Ok(allPlaces);
         }
     }
 }
