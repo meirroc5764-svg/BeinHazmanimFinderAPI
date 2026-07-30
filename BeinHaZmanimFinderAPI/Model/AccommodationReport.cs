@@ -31,7 +31,7 @@ namespace BeinHaZmanimFinderAPI.Model
 
         [Required]
         [Range(0,10000)]
-        public decimal PricePerNightP {  get; set; }
+        public decimal PricePerNight {  get; set; }
 
         [Required]
         [Range(1,500)]
